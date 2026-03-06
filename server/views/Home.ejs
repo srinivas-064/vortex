@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Website</title>
+</head>
+<body>
+    <div>
+        Sign Up
+        <form action="/api/users/signup" method="post">
+            <input type="text" name="username" placeholder="Enter your username">
+            <input type = "password" name="password" placeholder="Enter your password">
+            <input type = "text" name="email" placeholder="Enter your email">
+            <button type="submit">Submit</button>
+        </form>
+        Login
+         <form action="/api/users/signin" method="post">
+            <input type = "text" name="email" placeholder="Enter your email">
+            <input type = "password" name="password" placeholder="Enter your password">
+            <button type="submit">Submit</button>
+        </form>
+        
+        <button id="randomBtn">Join Random Chat</button>
+         <br>
+        <input type="text" id="messageInput" placeholder="Type message"/>
+        <button id="sendBtn">Send</button>
+       
+
+
+        <div id="messages">
+           <!-- Messages will be displayed here -->
+            
+        </div>
+
+
+        <!-- socket.io connection  -->
+         <script src="/socket.io/socket.io.js"></script>
+        <script>
+            const socket = io();
+            const sendBtn = document.getElementById('sendBtn');
+            const messageInput = document.getElementById('messageInput');   
+            sendBtn.addEventListener('click', () => {
+                const message = messageInput.value;
+                socket.emit('sendMessage', message);
+                messageInput.value = '';
+            });
+
+            const randomBtn = document.getElementById("randomBtn");
+            randomBtn.addEventListener("click", () => {
+                socket.emit("randomChat");
+            });
+
+            let currentRoomId = null;
+            socket.on("matched", (roomId) => {
+                currentRoomId = roomId;
+                console.log("Matched! Joined room: ", roomId);
+            });
+
+            socket.on("receiveMessage", (msg)=>{
+                console.log("New message: ", msg);
+                const p = document.createElement('p');
+                p.textContent = msg;
+                document.getElementById('messages').appendChild(p);
+            })
+
+            
+        </script>
+
+</body>
+</html>

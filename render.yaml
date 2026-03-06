@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: chat-backend
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_URL
+        value: # Set this to your Vercel URL in the Render Dashboard after deployment
+      - key: FRONTEND_URLS
+        value: # Set this to your Vercel URL in the Render Dashboard after deployment
+      - key: MONGODB_URI
+        value: # Add your MongoDB connection string in the Render Dashboard
+      - key: JWT_SECRET
+        value: # Add your JWT Secret in the Render Dashboard
+      - key: CLOUDINARY_CLOUD_NAME
+        value: # Add your Cloudinary Info
+      - key: CLOUDINARY_API_KEY
+        value: # Add your Cloudinary Info
+      - key: CLOUDINARY_API_SECRET
+        value: # Add your Cloudinary Info
+      - key: SENDGRID_API_KEY
+        value: # Add your Sendgrid API Key
