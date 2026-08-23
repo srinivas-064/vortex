@@ -24,7 +24,7 @@ export default async function AuthErrorPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  const config = ERROR_CONFIG[error ?? ''] ?? ERROR_CONFIG.Default;
+  const config = ERROR_CONFIG[error ?? ''] ?? ERROR_CONFIG['Default']!;
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6">
