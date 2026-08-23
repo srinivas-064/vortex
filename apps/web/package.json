@@ -1,0 +1,35 @@
+{
+  "name": "@campus-commons/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf .next node_modules"
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@auth/prisma-adapter": "^2.11.3",
+    "@campus-commons/api": "workspace:*",
+    "@campus-commons/db": "workspace:*",
+    "@campus-commons/observability": "workspace:*",
+    "@campus-commons/validation": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.3",
+    "next": "^16.3.2",
+    "next-auth": "5.0.0-beta.32",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "vitest": "^4.1.11"
+  }
+}

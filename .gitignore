@@ -1,33 +1,84 @@
-# Logs
-logs
+# ─── Dependencies ───────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ─── Build output ───────────────────────────────────────────────────────────
+.next/
+out/
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Turborepo ──────────────────────────────────────────────────────────────
+.turbo/
+
+# ─── Testing ────────────────────────────────────────────────────────────────
+coverage/
+.vitest-cache/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# ─── Environment (never commit real secrets) ────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+server/.env
+apps/web/.env
+apps/web/.env.local
+*.local
+!.env.example
+
+# ─── pnpm/npm config (may contain registry tokens) ──────────────────────────
+.npmrc
+!npmrc.example
+
+# ─── Logs ───────────────────────────────────────────────────────────────────
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
+yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies
-node_modules
-client/node_modules
-server/node_modules
+# ─── Deploy platforms ───────────────────────────────────────────────────────
+.vercel/
 
-# Build output
-client/dist
-client/dist-ssr
+# ─── Database ───────────────────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
 
-# Local env
-.env
-server/.env
-*.local
+# ─── Claude Code (settings.json is team-wide and committed; local is personal) ─
+.claude/settings.local.json
+.claude/.cc-writes/
+.claude/worktrees/
 
-# OS / Editor
+# ─── OS / Editor ────────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-.idea
+!.vscode/settings.json
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-.vercel
+
+# ─── Prisma ────────────────────────────────────────────────────────────────
+packages/db/generated/
+
+# ─── Legacy app build artifacts (kept until client/ + server/ are retired) ──
+client/dist/
+vite-divx-memento.en.srt

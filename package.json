@@ -1,0 +1,31 @@
+{
+  "name": "campus-commons",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:ci": "turbo test --concurrency=1",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @campus-commons/db generate",
+    "db:migrate:dev": "pnpm --filter @campus-commons/db migrate:dev",
+    "db:migrate:deploy": "pnpm --filter @campus-commons/db migrate:deploy",
+    "db:push": "pnpm --filter @campus-commons/db push",
+    "db:studio": "pnpm --filter @campus-commons/db studio",
+    "db:seed": "pnpm --filter @campus-commons/db seed",
+    "clean": "turbo clean && rm -rf node_modules",
+    "postinstall": "pnpm db:generate"
+  },
+  "dependencies": {
+    "prettier": "^3.9.6",
+    "turbo": "^2.10.11",
+    "typescript": "^7.0.2"
+  }
+}

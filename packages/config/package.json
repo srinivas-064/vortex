@@ -1,0 +1,9 @@
+{
+  "name": "@campus-commons/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./typescript": "./typescript.json",
+    "./prettier": "./prettier.mjs"
+  }
+}
