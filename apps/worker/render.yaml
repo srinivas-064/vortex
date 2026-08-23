@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: campus-commons-ws
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npx tsc -p tsconfig.build.json
+    startCommand: node dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
