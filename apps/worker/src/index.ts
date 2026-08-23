@@ -1,10 +1,19 @@
+import { createServer } from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
 
-const PORT = Number(process.env.WS_PORT) || 3001;
+const PORT = Number(process.env.PORT) || Number(process.env.WS_PORT) || 3001;
 
-const wss = new WebSocketServer({ port: PORT });
+const server = createServer((req, res) => {
+  if (req.url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('ok');
+    return;
+  }
+  res.writeHead(426, { 'Content-Type': 'text/plain' });
+  res.end('WebSocket connections only');
+});
 
-console.log(`[random-chat] WebSocket server listening on port ${PORT}`);
+const wss = new WebSocketServer({ server });
 
 // Waiting queue of unpaired connections
 const waitingQueue: WebSocket[] = [];
@@ -16,13 +25,10 @@ wss.on('connection', (ws) => {
   // Try to pair with someone in the queue
   while (waitingQueue.length > 0) {
     const partner = waitingQueue.shift()!;
-    // Make sure the partner is still connected
     if (partner.readyState === WebSocket.OPEN) {
-      // Pair them
       partners.set(ws, partner);
       partners.set(partner, ws);
 
-      // Notify both that they are paired
       ws.send(JSON.stringify({ type: 'paired' }));
       partner.send(JSON.stringify({ type: 'paired' }));
 
@@ -36,7 +42,6 @@ wss.on('connection', (ws) => {
   ws.send(JSON.stringify({ type: 'waiting' }));
 
   ws.on('close', () => {
-    // Remove from queue if still waiting
     const idx = waitingQueue.indexOf(ws);
     if (idx !== -1) {
       waitingQueue.splice(idx, 1);
@@ -75,3 +80,7 @@ function setupRelay(a: WebSocket, b: WebSocket) {
     }
   });
 }
+
+server.listen(PORT, () => {
+  console.log(`[random-chat] WebSocket server listening on port ${PORT}`);
+});
